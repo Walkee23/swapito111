@@ -1,0 +1,73 @@
+.auth-shell {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  min-height: calc(100vh - 120px);
+}
+
+.auth-shell.reverse {
+  direction: rtl;
+}
+
+.auth-shell.reverse > * {
+  direction: ltr;
+}
+
+.auth-hero {
+  background: url("https://images.unsplash.com/photo-1489515217757-5fd1be406fef?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3")
+      center/cover,
+    #111;
+  position: relative;
+  min-height: 420px;
+}
+
+.auth-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.auth-form {
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+}
+
+.auth-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 10px 0 4px;
+}
+
+.auth-fields input {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid #d0d0d0;
+  padding: 10px 0;
+  font-size: 15px;
+  background: transparent;
+}
+
+.auth-fields input:focus {
+  outline: none;
+  border-color: #111;
+}
+
+.center {
+  text-align: center;
+}
+
+@media (max-width: 720px) {
+  .auth-form {
+    padding: 34px 24px;
+  }
+}
+

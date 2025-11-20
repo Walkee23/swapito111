@@ -1,0 +1,234 @@
+/* ===== Base layout (scoped) ===== */
+.checkout-container {
+  display: flex;
+  justify-content: center;
+  padding: 50px 20px;
+  background: #f7fafc;             /* very light gray-blue for separation */
+  min-height: 100vh;
+}
+
+.checkout-content {
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  background: transparent;
+}
+
+.checkout-content * {
+  box-sizing: border-box;
+}
+
+.checkout-content h2 {
+  margin: 0 0 18px;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: 0.2px;
+}
+
+.checkout-content h3 {
+  margin: 18px 0 10px;
+  font-weight: 700;
+  color: #111827;
+}
+
+/* ===== Inputs ===== */
+.checkout-content input,
+.checkout-content .voucher-input {
+  display: block;
+  width: 100%;
+  height: 48px;
+  padding: 12px 14px;
+  font-size: 16px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  transition: border 0.25s ease, box-shadow 0.25s ease;
+}
+
+.checkout-content input:focus,
+.checkout-content .voucher-input:focus {
+  border-color: #0099ff;
+  box-shadow: 0 0 0 3px rgba(0, 153, 255, 0.15);
+  outline: none;
+}
+
+.checkout-row {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.checkout-row input {
+  flex: 1;
+}
+
+/* ===== Payment method ===== */
+.payment-options {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.payment-btn {
+  width: 96px;
+  height: 64px;
+  border: 2px solid #e5e7eb;
+  background: #fff;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  overflow: hidden;
+}
+
+.payment-btn svg {
+  width: 72%;
+  height: 72%;
+  transition: transform 0.22s ease;
+}
+
+.payment-btn:hover {
+  border-color: #0099ff;
+  box-shadow: 0 4px 10px rgba(0, 153, 255, 0.22);
+  transform: translateY(-1px);
+}
+
+.payment-btn.selected,
+.payment-btn[aria-checked="true"] {
+  border-color: #0099ff;
+  background: rgba(0, 153, 255, 0.08);
+  box-shadow: 0 6px 16px rgba(0, 153, 255, 0.28);
+}
+
+.payment-btn:focus-visible {
+  outline: 3px solid rgba(0, 153, 255, 0.5);
+  outline-offset: 2px;
+}
+
+/* Hover label under icons */
+.payment-btn::after {
+  content: attr(data-label);
+  position: absolute;
+  bottom: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 13px;
+  opacity: 0;
+  transition: all 0.25s ease;
+  color: #374151;
+}
+
+.payment-btn:hover::after {
+  opacity: 1;
+  bottom: -15px;
+}
+
+/* ===== Save card checkbox ===== */
+.save-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;                      /* keep the sentence close to the box */
+  margin-top: 10px;
+  color: #374151;
+  font-size: 14.5px;
+  user-select: none;
+}
+
+.save-card input[type="checkbox"] {
+  width: 16px;                   /* smaller checkbox */
+  height: 16px;
+  margin: 0;
+  accent-color: #0099ff;
+}
+
+/* ===== Voucher ===== */
+.voucher-section {
+  margin-top: 22px;
+}
+
+.voucher-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.voucher-input {
+  height: 48px;
+  font-size: 16px;
+  border-radius: 10px;
+}
+
+.apply-btn {
+  height: 48px;
+  padding: 0 18px;
+  border-radius: 10px;
+  font-weight: 700;
+  border: none;
+  background: #0aa2ff;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.apply-btn:hover {
+  background: #008de0;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(0, 141, 224, 0.22);
+}
+
+.voucher-msg {
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.voucher-msg.success { color: #0e8f39; }
+.voucher-msg.error   { color: #c62828; }
+
+/* ===== Actions — same vibe as Reserve ===== */
+.checkout-actions {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.btn-primary {
+  width: 100%;
+  height: 48px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(to right, #00a6ff, #007bff);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  filter: brightness(0.98);
+  box-shadow: 0 6px 16px rgba(0, 123, 255, 0.25);
+}
+
+.btn-ghost {
+  width: 100%;
+  height: 48px;
+  border-radius: 12px;
+  border: 1.5px solid #cfd5dc;
+  background: #fff;
+  color: #374151;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-ghost:hover {
+  background: #f3f4f6;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(31, 41, 55, 0.08);
+}

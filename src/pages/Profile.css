@@ -1,0 +1,146 @@
+.profile-screen {
+  background: var(--sand);
+  padding: 40px 0 60px;
+}
+
+.profile-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.profile-shell.secondary {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.profile-card {
+  text-align: center;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.avatar-lg {
+  width: 90px;
+  height: 90px;
+  border-radius: 999px;
+  margin: 0 auto 10px;
+  background: #111;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  font-weight: 600;
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  color: #6b6b6b;
+}
+
+.profile-stats {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  text-align: left;
+  gap: 12px;
+}
+
+.profile-stats strong {
+  font-size: 20px;
+  display: block;
+}
+
+.edit-card {
+  padding: 32px;
+}
+
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.profile-form input {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 15px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.notifications-card ul,
+.saved-cards {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.notifications-card li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+}
+
+.notifications-card .badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #111;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+}
+
+.cards-card ul li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+}
+
+.card-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.cards-card .btn-outline {
+  width: fit-content;
+  margin-top: 18px;
+}
+
+@media (max-width: 960px) {
+  .profile-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-card {
+    order: 2;
+  }
+
+  .edit-card {
+    order: 1;
+  }
+}
+
